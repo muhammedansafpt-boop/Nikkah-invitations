@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Junaid & Anshida | Nikkah</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#fdf6f0;color:#5a3a3a;text-align:center;overflow-x:hidden}
+.hero{min-height:100vh;background:linear-gradient(rgba(255,240,240,.7),rgba(255,240,240,.7)),url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1200') center/cover;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px}
+.bismillah{font-size:18px;letter-spacing:2px;color:#8a5a5a}
+h1{font-family:'Great Vibes',cursive;font-size:72px;color:#b76e79;line-height:1.1;margin:15px 0}
+h1 span{font-size:40px}
+.date-box{background:#fff;border:2px solid #e8c4c4;padding:20px 30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08);margin-top:20px}
+.date-box h2{font-size:22px;letter-spacing:3px}
+.date-box p{margin:5px 0}
+.count{font-size:22px;font-weight:600;color:#b76e79;margin:10px 0}
+.btn{display:inline-block;background:#b76e79;color:#fff;padding:14px 28px;border-radius:50px;text-decoration:none;margin:10px 5px;font-weight:600}
+.section{padding:50px 20px}
+.card{background:#fff;max-width:500px;margin:auto;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.card h3{font-family:'Great Vibes',cursive;font-size:42px;color:#b76e79}
+.footer{padding:20px;font-size:13px;opacity:.7}
+@media(max-width:600px){h1{font-size:52px}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <p class="bismillah">( IN THE NAME OF ALLAH )</p>
+  <p style="letter-spacing:4px;margin-top:15px">THE NIKKAH OF</p>
+  <h1>Junaid<br><span>&</span><br>Anshida</h1>
+  <div class="date-box">
+    <h2>THURSDAY • 07 JANUARY 2027</h2>
+    <p>At 12:30 PM followed by Lunch</p>
+    <div class="count" id="countdown">Loading...</div>
+    <p><b>VK PALACE AUDITORIUM</b><br>Mullampara Rd, Mullampara Town, Manjeri</p>
+  </div>
+  <div>
+    <a class="btn" href="https://maps.google.com/?q=VK+Palace+Auditorium+Manjeri+Mullampara" target="_blank">📍 View Location</a>
+  </div>
+</div>
+<div class="section">
+  <div class="card">
+    <h3>You're Invited</h3>
+    <p style="margin-top:10px;line-height:1.7">With the blessings of Allah and our families,<br>we request the honour of your presence<br>at our Nikkah celebration.</p>
+    <br>
+    <p><b>Groom:</b> Junaid Abdul Razak<br><b>Bride:</b> Fathima Anshida</p>
+  </div>
+</div>
+<p class="footer">Made with Love • Junaid & Anshida • 07.01.2027</p>
+<script>
+const target = new Date("2027-01-07T12:30:00").getTime();
+function update(){
+  const now = new Date().getTime();
+  const diff = target - now;
+  if(diff < 0){ document.getElementById("countdown").innerText = "It's Our Big Day!"; return; }
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+  document.getElementById("countdown").innerText = d+" Days : "+h+" Hrs : "+m+" Min : "+s+" Sec";
+}
+setInterval(update,1000); update();
+</script>
+</body>
+</html>
